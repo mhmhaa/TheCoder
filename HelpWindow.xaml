@@ -1,0 +1,109 @@
+﻿<Window x:Class="Coder.HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Coder"
+        mc:Ignorable="d"
+        Title="Справка - Руководство пользователя" Height="450" Width="800">
+    <Grid Background="#f7e6d4">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Background="#4b3535" Padding="20">
+            <TextBlock Text="Справка - Руководство пользователя" 
+                      Foreground="White" FontSize="24" FontWeight="Bold" 
+                      HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Содержимое справки -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="20">
+            <StackPanel>
+                <!-- Общее руководство -->
+                <Border Background="White" CornerRadius="10" Padding="20" Margin="0 0 0 20">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="10" Color="LightGray" ShadowDepth="2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Общее руководство пользователя" 
+                                  FontSize="20" FontWeight="Bold" Margin="0 0 0 10" Foreground="#4b3535"/>
+                        <TextBlock Text="1. Выберите нужный шифр из главного меню&#x0a;2. Введите текст для шифрования/дешифрования&#x0a;3. Заполните необходимые параметры шифра&#x0a;4. Нажмите кнопку 'Зашифровать' или 'Расшифровать'&#x0a;5. Используйте кнопку 'Скопировать' для сохранения результата&#x0a;6. Для возврата на главную страницу нажмите 'Назад'"
+                                  FontSize="14" TextWrapping="Wrap" LineHeight="20"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Шифр Цезаря -->
+                <Border Background="White" CornerRadius="10" Padding="20" Margin="0 0 0 15">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="10" Color="LightGray" ShadowDepth="2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Шифр Цезаря" 
+                                  FontSize="18" FontWeight="Bold" Margin="0 0 0 10" Foreground="#144ea0"/>
+                        <TextBlock Text="Простой шифр подстановки, где каждая буква смещается на фиксированное число позиций в алфавите."
+                                  FontSize="14" TextWrapping="Wrap" Margin="0 0 0 10" FontWeight="SemiBold"/>
+                        <TextBlock Text="Инструкция:&#x0a;• Введите текст в поле 'Введите текст'&#x0a;• Укажите величину сдвига в поле 'Сдвиг' (от 1 до 33 для русского, 1-25 для английского)&#x0a;• Выберите язык (RU/EN) для правильного алфавита&#x0a;• Нажмите 'Зашифровать' для шифрования или 'Расшифровать' для обратного преобразования&#x0a;• Для дешифрования используйте тот же сдвиг, что и при шифровании"
+                                  FontSize="13" TextWrapping="Wrap" LineHeight="18"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Шифр Виженера -->
+                <Border Background="White" CornerRadius="10" Padding="20" Margin="0 0 0 15">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="10" Color="LightGray" ShadowDepth="2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Шифр Виженера" 
+                                  FontSize="18" FontWeight="Bold" Margin="0 0 0 10" Foreground="#144ea0"/>
+                        <TextBlock Text="Многоалфавитный шифр, использующий ключевое слово для определения величины сдвига каждой буквы."
+                                  FontSize="14" TextWrapping="Wrap" Margin="0 0 0 10" FontWeight="SemiBold"/>
+                        <TextBlock Text="Инструкция:&#x0a;• Введите текст в поле 'Введите текст'&#x0a;• Введите ключевое слово в поле 'Ключ' (только буквы)&#x0a;• Выберите язык (RU/EN)&#x0a;• Нажмите 'Зашифровать' или 'Расшифровать'&#x0a;• Важно: для дешифрования используйте тот же ключ, что и при шифровании"
+                                  FontSize="13" TextWrapping="Wrap" LineHeight="18"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Шифр Атбаш -->
+                <Border Background="White" CornerRadius="10" Padding="20" Margin="0 0 0 15">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="10" Color="LightGray" ShadowDepth="2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Шифр Атбаш" 
+                                  FontSize="18" FontWeight="Bold" Margin="0 0 0 10" Foreground="#144ea0"/>
+                        <TextBlock Text="Моноалфавитный шифр подстановки, где алфавит записывается в обратном порядке."
+                                  FontSize="14" TextWrapping="Wrap" Margin="0 0 0 10" FontWeight="SemiBold"/>
+                        <TextBlock Text="Инструкция:&#x0a;• Введите текст в поле 'Введите текст'&#x0a;• Выберите язык (RU/EN)&#x0a;• Нажмите 'Зашифровать/Расшифровать' - алгоритм работает одинаково в обе стороны&#x0a;• Шифрование: A→Z, B→Y, C→X и т.д.&#x0a;• Дешифрование: применяется тот же алгоритм"
+                                  FontSize="13" TextWrapping="Wrap" LineHeight="18"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Шифр Скитала -->
+                <Border Background="White" CornerRadius="10" Padding="20" Margin="0 0 0 15">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="10" Color="LightGray" ShadowDepth="2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Шифр Скитала (Древняя Спарта)" 
+                                  FontSize="18" FontWeight="Bold" Margin="0 0 0 10" Foreground="#144ea0"/>
+                        <TextBlock Text="Транспозиционный шифр, использовавшийся в Древней Спарте для военной связи."
+                                  FontSize="14" TextWrapping="Wrap" Margin="0 0 0 10" FontWeight="SemiBold"/>
+                        <TextBlock Text="Инструкция:&#x0a;• Введите текст в поле 'Введите текст'&#x0a;• Укажите диаметр цилиндра (количество столбцов)&#x0a;• Нажмите 'Зашифровать' для записи текста по спирали&#x0a;• Нажмите 'Расшифровать' для чтения текста по спирали&#x0a;• Текст записывается построчно, а читается по столбцам&#x0a;• При шифровании текст дополняется пробелами до полной матрицы"
+                                  FontSize="13" TextWrapping="Wrap" LineHeight="18"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Кнопка закрытия -->
+        <Border Grid.Row="2" Background="#ecf0f1" Padding="15">
+            <Button Content="Закрыть (Esc)" Click="CloseButton_Click" Style="{StaticResource CustomButtonStyle}"
+                   HorizontalAlignment="Center" Padding="20 10" Height="40"
+                    FontWeight="Bold"
+                   BorderThickness="0"/>
+        </Border>
+    </Grid>
+</Window>
